@@ -1,0 +1,12 @@
+.gradle/
+build/
+bin/
+.classpath
+.project
+.settings/
+.idea/
+.vscode/
+.DS_Store
+
+# Contiene la password del proprio MySQL: non va mai pubblicato.
+credenziali_database.properties

@@ -1,0 +1,48 @@
+plugins {
+    id 'application'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Driver JDBC di MySQL. protobuf serve solo per l'X DevAPI, che qui non si usa.
+    implementation('com.mysql:mysql-connector-j:9.7.0') {
+        exclude group: 'com.google.protobuf'
+    }
+}
+
+application {
+    mainClass = 'rubrica.Main'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    // Bytecode Java 8: il jar parte anche su JVM vecchie.
+    options.release = 8
+    options.compilerArgs << '-Xlint:-options'
+}
+
+// Rubrica.jar e' un "runnable jar": contiene anche il driver MySQL.
+jar {
+    archiveFileName = 'Rubrica.jar'
+    manifest {
+        attributes 'Main-Class': application.mainClass
+    }
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+    exclude 'META-INF/MANIFEST.MF'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+// ./gradlew pacchetto -> build/distributions/Rubrica.zip, l'archivio da consegnare.
+tasks.register('pacchetto', Zip) {
+    archiveFileName = 'Rubrica.zip'
+    from jar
+    from 'schema_database.sql'
+    from('credenziali_database.properties.esempio') {
+        rename { 'credenziali_database.properties' }
+    }
+}
