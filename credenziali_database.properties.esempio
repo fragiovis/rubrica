@@ -1,0 +1,5 @@
+# Credenziali del proprio server MySQL
+username=root
+password=
+ip-server-mysql=localhost
+porta=3306
