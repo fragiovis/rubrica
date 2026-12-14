@@ -32,6 +32,7 @@ INSERT INTO rubrica.utenti (username, password) VALUES ('mario', '<hash>');
 Per lavorare sul codice serve un JDK da 17 in su. Alla prima esecuzione copiare `credenziali_database.properties.esempio` in `credenziali_database.properties` e inserire le proprie credenziali.
 
 - `./gradlew run` avvia il programma
+- `./gradlew test` esegue i test automatici. Serve MySQL attivo: usano il database `rubrica_test`, creato e cancellato da soli, e aprono per qualche secondo le finestre del programma
 - `./gradlew pacchetto` crea `build/distributions/Rubrica.zip`, l'archivio da consegnare
 
 ## Struttura

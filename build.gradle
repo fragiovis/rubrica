@@ -11,6 +11,10 @@ dependencies {
     implementation('com.mysql:mysql-connector-j:9.7.0') {
         exclude group: 'com.google.protobuf'
     }
+
+    testImplementation platform('org.junit:junit-bom:5.14.5')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 application {
@@ -22,6 +26,16 @@ tasks.withType(JavaCompile).configureEach {
     // Bytecode Java 8: il jar parte anche su JVM vecchie.
     options.release = 8
     options.compilerArgs << '-Xlint:-options'
+}
+
+test {
+    useJUnitPlatform()
+    // Il risultato dipende anche da MySQL: i test vanno rieseguiti ogni volta.
+    outputs.upToDateWhen { false }
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+        exceptionFormat = 'full'
+    }
 }
 
 // Rubrica.jar e' un "runnable jar": contiene anche il driver MySQL.

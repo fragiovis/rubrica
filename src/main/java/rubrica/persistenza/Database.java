@@ -22,6 +22,11 @@ public class Database {
     private final String password;
 
     public Database() throws IOException {
+        this(NOME_DATABASE);
+    }
+
+    /** Permette di usare un altro database sullo stesso server, per esempio quello dei test. */
+    public Database(String nomeDatabase) throws IOException {
         Properties credenziali = new Properties();
         try (InputStream in = new FileInputStream(trovaFileCredenziali())) {
             credenziali.load(in);
@@ -30,7 +35,7 @@ public class Database {
         password = leggi(credenziali, "password");
         url = "jdbc:mysql://" + leggi(credenziali, "ip-server-mysql")
                 + ":" + leggi(credenziali, "porta")
-                + "/" + NOME_DATABASE;
+                + "/" + nomeDatabase;
     }
 
     public Connection apriConnessione() throws SQLException {
